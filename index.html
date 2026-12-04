@@ -159,7 +159,7 @@ var D=[
 var LS_N="ipside-adviento-notas",LS_D="ipside-adviento-hechas",LS_P="ipside-adviento-equipo";
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var notes=lsGet(LS_N,{}),hechas=lsGet(LS_D,{}),preview=/revision/.test(location.hash),cur=0,tmr=null;
+var notes=lsGet(LS_N,{}),hechas=lsGet(LS_D,{}),preview=false,cur=0,tmr=null;
 var $=function(i){return document.getElementById(i)};
 var grid=$("grid"),vista=$("vista"),card=$("card"),libro=$("libro"),cardLibro=$("cardLibro"),todo=$("todo"),cardTodo=$("cardTodo");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -417,6 +417,6 @@ document.addEventListener("click",function(e){var t=e.target;
  if(t.id==="wrapDl"){wrapDl();return}
 });
 
-if(/revision/.test(location.hash))$("revbox").style.display="flex";
+
 garland();bokeh();renderCasa();onHash();
 </script></body></html>
